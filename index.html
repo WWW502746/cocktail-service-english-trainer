@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>调酒师吧台英语训练</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-label="调酒师吧台英语训练">
+        <img src="assets/cocktail-workspace.png" alt="吧台上的调酒工具和学习卡片" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">中国调酒师 · 欧美客人沟通</p>
+          <h1>调酒师吧台英语训练</h1>
+          <p class="hero-copy">界面用中文，重点练你真正要开口说的英文：迎宾、询问口味、推荐鸡尾酒、解释风味、处理过敏、少糖、投诉和结账。</p>
+          <div class="hero-actions" aria-label="学习模式">
+            <button class="mode-button active" data-view="course">半年课程</button>
+            <button class="mode-button" data-view="cards">句子库</button>
+            <button class="mode-button" data-view="recipes">推荐话术</button>
+            <button class="mode-button" data-view="quiz">测验</button>
+            <button class="mode-button" data-view="practice">情景练习</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="学习面板">
+        <aside class="panel progress-panel">
+          <div class="panel-heading">
+            <span>学习进度</span>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="meter" aria-hidden="true">
+            <span id="progressBar"></span>
+          </div>
+          <dl class="stats">
+            <div>
+              <dt>已掌握句子</dt>
+              <dd id="knownCount">0</dd>
+            </div>
+            <div>
+              <dt>测验得分</dt>
+              <dd id="quizScore">0/0</dd>
+            </div>
+            <div>
+              <dt>连续答对</dt>
+              <dd id="streakCount">0</dd>
+            </div>
+          </dl>
+          <button class="secondary-button" id="resetProgress">重置进度</button>
+        </aside>
+
+        <section class="workspace">
+          <div class="view active" id="courseView">
+            <div class="toolbar">
+              <label class="search-field">
+                <span>搜索课程</span>
+                <input id="courseSearch" type="search" placeholder="推荐、过敏、Negroni、结账">
+              </label>
+              <div class="segmented" aria-label="课程阶段">
+                <button class="active" data-phase="all">全部</button>
+                <button data-phase="基础">基础</button>
+                <button data-phase="推荐">推荐</button>
+                <button data-phase="服务">服务</button>
+                <button data-phase="进阶">进阶</button>
+              </div>
+            </div>
+            <div class="course-grid" id="courseGrid"></div>
+            <article class="source-note">
+              <h2>资料严谨性说明</h2>
+              <p>经典鸡尾酒名称、分类和部分配方以 IBA 官方资料作为基准；过敏提醒按 FDA “九大常见过敏原”整理；拒绝继续供酒、处理明显醉酒客人的话术按负责任酒精服务原则设计。实际门店仍应遵守你所在地法律和店内 SOP。</p>
+            </article>
+          </div>
+
+          <div class="view" id="cardsView">
+            <div class="toolbar">
+              <label class="search-field">
+                <span>搜索句子</span>
+                <input id="termSearch" type="search" placeholder="少糖、加冰、过敏、推荐、投诉">
+              </label>
+              <div class="segmented" aria-label="句子分类">
+                <button class="active" data-category="all">全部</button>
+                <button data-category="greeting">迎宾</button>
+                <button data-category="preference">询问口味</button>
+                <button data-category="recommendation">推荐</button>
+                <button data-category="service">服务确认</button>
+                <button data-category="problem">问题处理</button>
+                <button data-category="safety">安全</button>
+              </div>
+            </div>
+            <div class="term-grid" id="termGrid"></div>
+          </div>
+
+          <div class="view" id="recipesView">
+            <div class="recipe-layout">
+              <div class="recipe-list" id="recipeList"></div>
+              <article class="recipe-card" id="recipeDetail"></article>
+            </div>
+          </div>
+
+          <div class="view" id="quizView">
+            <article class="quiz-card">
+              <div class="quiz-topline">
+                <span id="quizTag">吧台英语</span>
+                <span id="quizProgress">第 1 题</span>
+              </div>
+              <h2 id="quizQuestion">题目</h2>
+              <div class="quiz-options" id="quizOptions"></div>
+              <p class="feedback" id="quizFeedback" aria-live="polite"></p>
+              <button class="primary-button" id="nextQuestion">下一题</button>
+            </article>
+          </div>
+
+          <div class="view" id="practiceView">
+            <div class="practice-layout">
+              <article class="build-card">
+                <div class="panel-heading">
+                  <span>情景排序练习</span>
+                  <strong id="practiceName">客人场景</strong>
+                </div>
+                <p id="practicePrompt">按最自然、最专业的顺序选择调酒师台词。</p>
+                <div class="step-bank" id="stepBank"></div>
+                <ol class="drop-zone" id="dropZone" aria-label="已选择的英文台词"></ol>
+                <div class="practice-actions">
+                  <button class="secondary-button" id="clearSteps">清空</button>
+                  <button class="primary-button" id="checkSteps">检查顺序</button>
+                </div>
+                <p class="feedback" id="practiceFeedback" aria-live="polite"></p>
+              </article>
+              <article class="phrase-card">
+                <div class="panel-heading">
+                  <span>今日必背句</span>
+                  <button class="icon-button" id="newPhrase" aria-label="换一句">换一句</button>
+                </div>
+                <blockquote id="phraseText"></blockquote>
+                <p id="phraseMeaning"></p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
